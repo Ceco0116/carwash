@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaBlast — Premium Car Wash</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #0066FF;
+  --blue-dark: #0044CC;
+  --blue-pale: #E6F0FF;
+  --cyan: #00D4FF;
+  --navy: #030D1A;
+  --navy-mid: #071628;
+  --navy-card: #0A1E36;
+  --white: #F0F6FF;
+  --muted: #5A7FA0;
+  --border: rgba(0,102,255,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, opacity 0.2s;
+  mix-blend-mode: screen;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(0,212,255,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, opacity 0.3s;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 5rem;
+  background: rgba(3,13,26,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.nav-logo span { color: var(--cyan); }
+
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--blue);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.75rem 2rem;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.nav-cta:hover { background: var(--cyan); color: var(--navy); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 10rem 5rem 6rem;
+}
+
+/* Animated water streaks */
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,102,255,0.18) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,212,255,0.08) 0%, transparent 60%),
+              var(--navy);
+}
+
+.streak {
+  position: absolute;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, rgba(0,212,255,0.6), transparent);
+  animation: fall linear infinite;
+  top: -20%;
+}
+
+@keyframes fall {
+  to { transform: translateY(130vh); }
+}
+
+.hero-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideIn 0.7s ease both;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 30px; height: 1px;
+  background: var(--cyan);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(5rem, 12vw, 10rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 2;
+  animation: slideIn 0.7s 0.15s ease both;
+}
+
+.hero h1 .outline {
+  -webkit-text-stroke: 2px var(--blue);
+  color: transparent;
+}
+
+.hero h1 .filled { color: var(--white); }
+.hero h1 .accent { color: var(--cyan); }
+
+.hero-sub {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.75;
+  margin-top: 2rem;
+  animation: slideIn 0.7s 0.3s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 1.25rem; align-items: center;
+  margin-top: 3rem;
+  animation: slideIn 0.7s 0.45s ease both;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 1.1rem 2.5rem;
+  border-radius: 2px;
+  transition: background 0.2s, transform 0.2s;
+  display: inline-block;
+}
+
+.btn-primary:hover { background: var(--cyan); color: var(--navy); transform: translateY(-2px); }
+
+.btn-outline {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: 1.1rem 2.5rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 2px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* Floating car visual */
+.hero-car {
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  width: 58%;
+  z-index: 1;
+  animation: floatCar 6s ease-in-out infinite, slideIn 0.9s 0.2s ease both;
+}
+
+@keyframes floatCar {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-16px); }
+}
+
+.hero-car svg { width: 100%; height: auto; }
+
+/* Water spray effect */
+.spray-line {
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--cyan), transparent);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* STATS BAR */
+.stats-bar {
+  background: var(--navy-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-item {
+  padding: 2.5rem 3rem;
+  border-right: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--cyan), transparent);
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+
+.stat-item:hover::before { transform: scaleX(1); }
+
+.stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--cyan);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+
+/* SECTION */
+section { padding: 7rem 5rem; }
+
+.section-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--cyan);
+}
+
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+}
+
+/* PACKAGES */
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  margin-top: 4rem;
+  background: var(--border);
+}
+
+.pkg-card {
+  background: var(--navy-card);
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.pkg-card.featured {
+  background: var(--blue-dark);
+}
+
+.pkg-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,212,255,0.05) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.pkg-card:hover { background: #0d2040; }
+.pkg-card:hover::after { opacity: 1; }
+.pkg-card.featured:hover { background: var(--blue); }
+
+.pkg-badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.3);
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pkg-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.pkg-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--cyan);
+  line-height: 1;
+  margin-bottom: 2rem;
+}
+
+.pkg-price sup {
+  font-size: 1.5rem;
+  vertical-align: top;
+  margin-top: 0.5rem;
+  display: inline-block;
+}
+
+.pkg-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.pkg-features li {
+  font-size: 0.9rem;
+  color: rgba(240,246,255,0.75);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pkg-features li::before {
+  content: '';
+  display: block;
+  width: 16px; height: 16px;
+  background: var(--cyan);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 4L6 11L3 8' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+  flex-shrink: 0;
+}
+
+.pkg-btn {
+  display: block;
+  text-align: center;
+  padding: 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(0,212,255,0.4);
+  color: var(--cyan);
+  transition: background 0.2s, color 0.2s;
+}
+
+.pkg-btn:hover { background: var(--cyan); color: var(--navy); }
+
+.pkg-card.featured .pkg-btn {
+  background: var(--cyan);
+  color: var(--navy);
+  border-color: var(--cyan);
+}
+
+.pkg-card.featured .pkg-btn:hover { background: var(--white); }
+
+/* HOW IT WORKS */
+.how-section { background: var(--navy-mid); }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 3rem;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--blue), var(--cyan), var(--blue), transparent);
+  z-index: 0;
+}
+
+.step {
+  padding: 0 2rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.step-num {
+  width: 3.5rem; height: 3.5rem;
+  background: var(--blue);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--white);
+  margin: 0 auto 2rem;
+  border: 2px solid var(--cyan);
+  position: relative;
+}
+
+.step-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.step-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.step-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* SERVICES DETAIL */
+.services-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  margin-top: 4rem;
+  background: var(--border);
+}
+
+.svc-item {
+  background: var(--navy-card);
+  padding: 2.5rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  transition: background 0.25s;
+}
+
+.svc-item:hover { background: #0d2040; }
+
+.svc-icon-wrap {
+  width: 50px; height: 50px;
+  background: rgba(0,102,255,0.15);
+  border: 1px solid rgba(0,102,255,0.3);
+  border-radius: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.svc-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.svc-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.svc-price {
+  margin-top: 0.75rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+/* CTA BANNER */
+.cta-banner {
+  background: var(--blue);
+  padding: 6rem 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 50%;
+  background: url("data:image/svg+xml,%3Csvg width='600' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='500' cy='150' rx='400' ry='200' fill='rgba(0,212,255,0.08)'/%3E%3C/svg%3E") right center / contain no-repeat;
+}
+
+.cta-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  max-width: 550px;
+}
+
+.cta-title em { color: var(--cyan); font-style: normal; }
+
+.cta-actions { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
+
+.cta-phone {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.btn-white {
+  background: var(--white);
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 1rem 2.5rem;
+  border-radius: 2px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-white:hover { background: var(--cyan); color: var(--navy); }
+
+/* BOOKING */
+.booking-section {
+  background: var(--navy-mid);
+}
+
+.booking-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+.form-group label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.9rem 1rem;
+  background: rgba(10,30,54,0.8);
+  border: 1px solid rgba(0,102,255,0.25);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.9rem;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus { border-color: var(--cyan); }
+
+.form-group select { appearance: none; cursor: pointer; }
+.form-group select option { background: var(--navy-card); }
+
+.submit-btn {
+  padding: 1.1rem;
+  background: var(--blue);
+  color: var(--white);
+  border: none;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:hover { background: var(--cyan); color: var(--navy); }
+
+#confirm-msg {
+  display: none;
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(0,212,255,0.3);
+  background: rgba(0,212,255,0.05);
+  border-left: 3px solid var(--cyan);
+  font-size: 0.9rem;
+  color: var(--cyan);
+}
+
+/* Testimonials */
+.reviews-wrap { margin-top: 3rem; }
+
+.review-card {
+  background: var(--navy-card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.review-stars { color: #FFB800; font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+
+.review-text {
+  font-size: 0.9rem;
+  color: rgba(240,246,255,0.7);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.review-author { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* FOOTER */
+footer {
+  background: #020A14;
+  padding: 4rem 5rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.footer-logo span { color: var(--cyan); }
+
+.footer-about {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 0.75rem;
+  font-weight: 300;
+}
+
+.footer-heading {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 1.25rem;
+}
+
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--white); }
+
+.footer-bottom {
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p { font-size: 0.75rem; color: rgba(90,127,160,0.5); }
+
+/* Water drop animation on scroll */
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: dropIn 0.6s ease both;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  nav { padding: 1.25rem 2rem; }
+  .nav-links { display: none; }
+  .hero { padding: 8rem 2rem 4rem; }
+  .hero-car { display: none; }
+  section { padding: 4rem 2rem; }
+  .packages-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid::before { display: none; }
+  .services-list { grid-template-columns: 1fr; }
+  .cta-banner { flex-direction: column; gap: 2rem; padding: 4rem 2rem; }
+  .cta-actions { align-items: flex-start; }
+  .booking-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<nav>
+  <div class="nav-logo">Aqua<span>Blast</span></div>
+  <ul class="nav-links">
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book a Wash</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 10rem 5rem 6rem;">
+  <div class="hero-bg"></div>
+  <!-- Animated streaks -->
+  <div id="streaks"></div>
+
+  <p class="hero-eyebrow">Premium Car Wash — Open 7 Days</p>
+  <h1>
+    <span class="outline">Your Car</span><br>
+    <span class="filled">Deserves</span><br>
+    <span class="accent">Better.</span>
+  </h1>
+  <p class="hero-sub">Professional detailing and express washes that restore your vehicle's showroom shine. Fast, affordable, and obsessively thorough.</p>
+  <div class="hero-actions">
+    <a href="#booking" class="btn-primary">Book a Wash</a>
+    <a href="#packages" class="btn-outline">View Packages</a>
+  </div>
+
+  <!-- SVG Car illustration -->
+  <div class="hero-car">
+    <svg viewBox="0 0 800 350" xmlns="http://www.w3.org/2000/svg">
+      <!-- water droplets around car -->
+      <circle cx="120" cy="80" r="5" fill="rgba(0,212,255,0.5)" opacity="0.8">
+        <animate attributeName="cy" values="80;200;80" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="680" cy="60" r="3" fill="rgba(0,212,255,0.4)">
+        <animate attributeName="cy" values="60;180;60" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
+        <animate attributeName="opacity" values="0.7;0;0.7" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
+      </circle>
+      <circle cx="500" cy="40" r="4" fill="rgba(0,212,255,0.6)">
+        <animate attributeName="cy" values="40;160;40" dur="2s" repeatCount="indefinite" begin="1s"/>
+        <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite" begin="1s"/>
+      </circle>
+      <!-- Car body -->
+      <path d="M100 230 L160 180 L240 155 L380 148 L520 148 L600 175 L680 210 L680 250 L100 250 Z" fill="#0044CC" stroke="#0066FF" stroke-width="2"/>
+      <!-- Windshield -->
+      <path d="M255 185 L290 160 L400 152 L420 185 Z" fill="rgba(0,212,255,0.3)" stroke="rgba(0,212,255,0.6)" stroke-width="1.5"/>
+      <!-- Rear window -->
+      <path d="M162 190 L205 168 L250 160 L260 190 Z" fill="rgba(0,212,255,0.2)" stroke="rgba(0,212,255,0.5)" stroke-width="1"/>
+      <!-- Side window -->
+      <path d="M420 185 L560 185 L570 168 L520 150 L440 150 Z" fill="rgba(0,212,255,0.25)" stroke="rgba(0,212,255,0.5)" stroke-width="1"/>
+      <!-- Roof -->
+      <path d="M200 185 L245 160 L420 150 L565 165 L565 185 Z" fill="#003AAA"/>
+      <!-- Door lines -->
+      <line x1="380" y1="185" x2="385" y2="248" stroke="rgba(0,102,255,0.4)" stroke-width="1.5"/>
+      <!-- Ground shadow -->
+      <ellipse cx="390" cy="268" rx="280" ry="12" fill="rgba(0,102,255,0.12)"/>
+      <!-- Front bumper -->
+      <path d="M655 230 L680 220 L695 240 L690 258 L655 258 Z" fill="#0055BB"/>
+      <!-- Headlight -->
+      <ellipse cx="680" cy="222" rx="16" ry="10" fill="rgba(0,212,255,0.9)">
+        <animate attributeName="opacity" values="0.9;0.5;0.9" dur="2s" repeatCount="indefinite"/>
+      </ellipse>
+      <!-- Front wheel -->
+      <circle cx="570" cy="252" r="38" fill="#0A1E36" stroke="#1A3560" stroke-width="3"/>
+      <circle cx="570" cy="252" r="22" fill="#0E2A50" stroke="#0066FF" stroke-width="2"/>
+      <circle cx="570" cy="252" r="8" fill="#0066FF"/>
+      <!-- Rear wheel -->
+      <circle cx="220" cy="252" r="38" fill="#0A1E36" stroke="#1A3560" stroke-width="3"/>
+      <circle cx="220" cy="252" r="22" fill="#0E2A50" stroke="#0066FF" stroke-width="2"/>
+      <circle cx="220" cy="252" r="8" fill="#0066FF"/>
+      <!-- Water stream from top (wash effect) -->
+      <line x1="300" y1="0" x2="280" y2="155" stroke="rgba(0,212,255,0.3)" stroke-width="2" stroke-dasharray="8,6">
+        <animate attributeName="stroke-dashoffset" values="0;28" dur="0.8s" repeatCount="indefinite"/>
+      </line>
+      <line x1="400" y1="0" x2="390" y2="150" stroke="rgba(0,212,255,0.25)" stroke-width="1.5" stroke-dasharray="6,5">
+        <animate attributeName="stroke-dashoffset" values="0;22" dur="0.6s" repeatCount="indefinite"/>
+      </line>
+      <line x1="480" y1="0" x2="470" y2="148" stroke="rgba(0,212,255,0.35)" stroke-width="2" stroke-dasharray="7,5">
+        <animate attributeName="stroke-dashoffset" values="0;24" dur="0.7s" repeatCount="indefinite"/>
+      </line>
+    </svg>
+  </div>
+
+  <div class="spray-line"></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">12K+</div>
+    <div class="stat-label">Cars washed monthly</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">Google rating</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">15min</div>
+    <div class="stat-label">Express wash time</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Satisfaction guarantee</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how-section">
+  <p class="section-tag">Simple Process</p>
+  <h2 class="section-title">Clean in<br>Four Steps</h2>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-icon">🚗</div>
+      <div class="step-title">Drive In</div>
+      <p class="step-desc">No appointment needed for express. Just pull up and we'll guide you in.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-icon">🧽</div>
+      <div class="step-title">Choose Your Wash</div>
+      <p class="step-desc">Pick from Basic, Deluxe, or Premium. Add-ons available at the counter.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-icon">💦</div>
+      <div class="step-title">We Work Our Magic</div>
+      <p class="step-desc">Sit back while our team handles the rest — soap, rinse, and dry with precision.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-icon">✨</div>
+      <div class="step-title">Drive Away Spotless</div>
+      <p class="step-desc">Leave gleaming. Not satisfied? We'll rewash it — no questions, no charge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <p class="section-tag">Pricing</p>
+  <h2 class="section-title">Pick Your<br>Package</h2>
+  <div class="packages-grid">
+    <div class="pkg-card">
+      <div class="pkg-badge">Basic</div>
+      <div class="pkg-name">Express Wash</div>
+      <div class="pkg-price"><sup>$</sup>14</div>
+      <ul class="pkg-features">
+        <li>Exterior wash</li>
+        <li>Rinse & spot-free dry</li>
+        <li>Wheel rinse</li>
+        <li>Air freshener</li>
+      </ul>
+      <a href="#booking" class="pkg-btn">Book Express</a>
+    </div>
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Deluxe Shine</div>
+      <div class="pkg-price"><sup>$</sup>28</div>
+      <ul class="pkg-features">
+        <li>Everything in Express</li>
+        <li>Foam pre-soak</li>
+        <li>Tire shine & dressing</li>
+        <li>Interior vacuum</li>
+        <li>Dashboard wipe-down</li>
+        <li>Window cleaning</li>
+      </ul>
+      <a href="#booking" class="pkg-btn">Book Deluxe</a>
+    </div>
+    <div class="pkg-card">
+      <div class="pkg-badge">Premium</div>
+      <div class="pkg-name">Full Detail</div>
+      <div class="pkg-price"><sup>$</sup>79</div>
+      <ul class="pkg-features">
+        <li>Everything in Deluxe</li>
+        <li>Hand wax & polish</li>
+        <li>Deep interior detail</li>
+        <li>Engine bay clean</li>
+        <li>Leather conditioning</li>
+        <li>Odor elimination</li>
+        <li>Ceramic coat option</li>
+      </ul>
+      <a href="#booking" class="pkg-btn">Book Premium</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background: var(--navy-mid);">
+  <p class="section-tag">Add-On Services</p>
+  <h2 class="section-title">Go Further<br>with Add-Ons</h2>
+  <div class="services-list">
+    <div class="svc-item">
+      <div class="svc-icon-wrap">🪣</div>
+      <div>
+        <div class="svc-name">Hand Wax</div>
+        <p class="svc-desc">Carnauba or synthetic wax applied by hand for a deep, lasting shine and paint protection.</p>
+        <div class="svc-price">+$25</div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-icon-wrap">🪟</div>
+      <div>
+        <div class="svc-name">Window Tinting</div>
+        <p class="svc-desc">UV-blocking window film installed by certified technicians. Choose from 3 tint levels.</p>
+        <div class="svc-price">From $149</div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-icon-wrap">💎</div>
+      <div>
+        <div class="svc-name">Ceramic Coating</div>
+        <p class="svc-desc">Professional-grade nano-ceramic protection that repels water, dirt, and UV for years.</p>
+        <div class="svc-price">From $299</div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-icon-wrap">🔋</div>
+      <div>
+        <div class="svc-name">Engine Bay Clean</div>
+        <p class="svc-desc">Degrease and detail the engine bay — makes maintenance easier and boosts resale value.</p>
+        <div class="svc-price">+$30</div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-icon-wrap">🌬️</div>
+      <div>
+        <div class="svc-name">Odor Elimination</div>
+        <p class="svc-desc">Ozone treatment that destroys odors at the molecular level — not just a mask.</p>
+        <div class="svc-price">+$20</div>
+      </div>
+    </div>
+    <div class="svc-item">
+      <div class="svc-icon-wrap">🧴</div>
+      <div>
+        <div class="svc-name">Leather Treatment</div>
+        <p class="svc-desc">Clean, condition, and protect leather seats and trim to prevent cracking and fading.</p>
+        <div class="svc-price">+$35</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div>
+    <p style="font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem;">Members Save 20%</p>
+    <h2 class="cta-title">Get The <em>Shine</em><br>You Deserve</h2>
+    <p style="font-size: 0.95rem; color: rgba(240,246,255,0.75); margin-top: 1rem; font-weight: 300; max-width: 400px;">Join our loyalty program and get a free wash every 10 visits, priority booking, and exclusive member discounts.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="tel:+15550123456" class="cta-phone">📞 (555) 012-3456</a>
+    <a href="#booking" class="btn-white">Book Now</a>
+    <a href="#" style="font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(240,246,255,0.5); text-decoration: none;">Join Loyalty Club →</a>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<section id="booking" class="booking-section">
+  <div class="booking-inner">
+    <div>
+      <p class="section-tag">Reservations</p>
+      <h2 class="section-title">Book Your<br>Wash Online</h2>
+      <form class="booking-form" onsubmit="handleBook(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+1 (555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Vehicle Type</label>
+          <select>
+            <option value="">Select vehicle size...</option>
+            <option>Sedan / Coupe</option>
+            <option>SUV / Crossover</option>
+            <option>Truck</option>
+            <option>Van / Minivan</option>
+            <option>Sports Car</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Package</label>
+          <select>
+            <option value="">Select a package...</option>
+            <option>Express Wash — $14</option>
+            <option>Deluxe Shine — $28</option>
+            <option>Full Detail — $79</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select>
+              <option value="">Select time...</option>
+              <option>8:00 AM</option>
+              <option>9:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>1:00 PM</option>
+              <option>2:00 PM</option>
+              <option>3:00 PM</option>
+              <option>4:00 PM</option>
+              <option>5:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn">Confirm Booking</button>
+      </form>
+      <div id="confirm-msg">
+        ✔ Booking confirmed! We'll send you a reminder before your appointment.
+      </div>
+    </div>
+    <div>
+      <p class="section-tag" style="margin-top: 0.5rem;">What Clients Say</p>
+      <h3 style="font-family: 'Barlow Condensed', sans-serif; font-size: 1.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0;">Real Reviews</h3>
+      <div class="reviews-wrap">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"My car looks better than when I drove it off the lot. The full detail is absolutely worth it — every inch was spotless."</p>
+          <div class="review-author">— Kevin D.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Fastest express wash I've ever had. 15 minutes and out the door, looking immaculate. This is my go-to every week."</p>
+          <div class="review-author">— Sandra M.</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The ceramic coating they applied has lasted 18 months. Water just beads right off. Incredible value for the price."</p>
+          <div class="review-author">— Carlos R.</div>
+        </div>
+      </div>
+      <div style="margin-top: 2rem; padding: 2rem; background: var(--navy-card); border: 1px solid var(--border);">
+        <p style="font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--cyan); margin-bottom: 0.5rem;">Location & Hours</p>
+        <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1rem;">📍 2841 Clean Ave, Suite 100, Los Angeles, CA 90017<br>📞 (555) 012-3456<br>✉️ hello@aquablastla.com</p>
+        <p style="font-size: 0.8rem; color: var(--muted);">Mon–Fri: 7:00 AM – 7:00 PM<br>Sat–Sun: 8:00 AM – 6:00 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Aqua<span>Blast</span></div>
+      <p class="footer-about">Los Angeles's most trusted car wash and detailing service. We treat every car like it's our own.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Navigate</p>
+      <ul class="footer-links">
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#booking">Book Online</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Services</p>
+      <ul class="footer-links">
+        <li><a href="#services">Hand Wax</a></li>
+        <li><a href="#services">Ceramic Coating</a></li>
+        <li><a href="#services">Window Tinting</a></li>
+        <li><a href="#services">Engine Clean</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Connect</p>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Yelp</a></li>
+        <li><a href="#">Google Maps</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 AquaBlast Car Wash. All rights reserved.</p>
+    <p>Proudly serving Los Angeles, CA</p>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Generate streaks
+const streakContainer = document.getElementById('streaks');
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('div');
+  s.className = 'streak';
+  const left = Math.random() * 100;
+  const height = 80 + Math.random() * 120;
+  const duration = 1.5 + Math.random() * 3;
+  const delay = Math.random() * 4;
+  const opacity = 0.15 + Math.random() * 0.35;
+  s.style.cssText = `left:${left}%;height:${height}px;animation-duration:${duration}s;animation-delay:${delay}s;opacity:${opacity};`;
+  streakContainer.appendChild(s);
+}
+
+function handleBook(e) {
+  e.preventDefault();
+  document.getElementById('confirm-msg').style.display = 'block';
+  e.target.style.opacity = '0.5';
+  e.target.style.pointerEvents = 'none';
+}
+</script>
+</body>
+</html>
